@@ -25,6 +25,13 @@ const SEED_PROJECTS = [
             'Responsive custom dashboard product inventory tracking',
             'Fluid client-side invoice and billing receipts generator'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'Redux', 'GSAP'],
+        stackBack: ['Node JS', 'Express JS', 'RESTful API', 'JWT'],
+        stackDb: ['PostgreSQL Database', 'Sequelize ORM', 'SQL Indexing'],
+        stackDevOps: ['Vercel Cloud', 'Render APIs', 'GitHub Actions'],
+        metricPerf: '97%',
+        metricResp: '100%',
+        metricArch: '96%',
         blend: 'mix-blend-screen opacity-70'
     },
     {
@@ -45,6 +52,13 @@ const SEED_PROJECTS = [
             'Secure document encryption locks and key managers',
             'Drag-and-drop structural page reordering interface'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'Vite', 'Canvas API'],
+        stackBack: ['Browser Engine', 'Web Workers', 'Progressive Buffers'],
+        stackDb: ['IndexedDB Store', 'Browser LocalStorage'],
+        stackDevOps: ['Netlify Hosting', 'GitHub Actions', 'ESLint CI'],
+        metricPerf: '99%',
+        metricResp: '100%',
+        metricArch: '98%',
         blend: 'mix-blend-screen opacity-70'
     },
     {
@@ -65,6 +79,13 @@ const SEED_PROJECTS = [
             'Intuitive authoring dashboard rich-text workspace',
             'Complete custom meta-tags header SEO config engine'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'Redux Toolkit', 'GSAP'],
+        stackBack: ['Node JS', 'Express JS', 'OAuth API', 'REST'],
+        stackDb: ['MongoDB Atlas', 'Mongoose schemas', 'Redis Cache'],
+        stackDevOps: ['Netlify CDN', 'Vercel Functions', 'GitHub CI'],
+        metricPerf: '95%',
+        metricResp: '98%',
+        metricArch: '95%',
         blend: 'mix-blend-screen opacity-70'
     },
     {
@@ -85,6 +106,13 @@ const SEED_PROJECTS = [
             'Secure service worker profiles credential manager',
             'Complete verified user feedback and ratings block'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'React Context API', 'Vite'],
+        stackBack: ['Node JS', 'Express JS', 'Geo-JSON REST APIs'],
+        stackDb: ['MongoDB Database', 'Mongoose Schemas', 'Geospatial Indexes'],
+        stackDevOps: ['Netlify Hosting', 'Heroku Cloud', 'GitHub CI'],
+        metricPerf: '96%',
+        metricResp: '100%',
+        metricArch: '94%',
         blend: 'mix-blend-screen opacity-70'
     },
     {
@@ -105,6 +133,13 @@ const SEED_PROJECTS = [
             'Real-time inventory ingredient depletion signals',
             'Analytical visual sales and tax report charts'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'Chart.js', 'Vite'],
+        stackBack: ['Node JS', 'Express JS', 'REST APIs', 'JWT Tokens'],
+        stackDb: ['PostgreSQL DB', 'Sequelize ORM', 'Relational Lockings'],
+        stackDevOps: ['Vercel Cloud', 'Render Engine', 'GitHub Actions'],
+        metricPerf: '98%',
+        metricResp: '97%',
+        metricArch: '96%',
         blend: 'mix-blend-screen opacity-70'
     },
     {
@@ -125,6 +160,13 @@ const SEED_PROJECTS = [
             'Interactive client-facing shipment delivery map',
             'Complete administration parcel reports metrics dashboard'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'Context API', 'GSAP'],
+        stackBack: ['Node JS', 'Express JS', 'Audit Log REST APIs'],
+        stackDb: ['MongoDB Atlas', 'Mongoose Schemas', 'Audit Indexes'],
+        stackDevOps: ['Netlify CDN', 'Render Hosting', 'GitHub Actions'],
+        metricPerf: '97%',
+        metricResp: '99%',
+        metricArch: '95%',
         blend: 'mix-blend-screen opacity-70'
     },
     {
@@ -145,6 +187,13 @@ const SEED_PROJECTS = [
             'Dynamic filter categories and catalog sorting grids',
             'Rich media carousel preview details page overlay'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'GSAP Animations', 'Vite'],
+        stackBack: ['Node JS', 'Express API Proxy Adapters'],
+        stackDb: ['Browser Cache Engine', 'TMDB REST API Integration'],
+        stackDevOps: ['Vercel Cloud', 'GitHub CI/CD', 'ESLint Engine'],
+        metricPerf: '99%',
+        metricResp: '100%',
+        metricArch: '97%',
         blend: 'mix-blend-screen opacity-70'
     },
     {
@@ -165,6 +214,13 @@ const SEED_PROJECTS = [
             'Dynamic tour pricing search filter categories',
             'Responsive custom contact and interactive booking form'
         ],
+        stackFront: ['React JS', 'Tailwind CSS', 'Vanilla JavaScript', 'CSS Grid'],
+        stackBack: ['PHP Controller', 'REST API endpoints', 'MVC Pattern'],
+        stackDb: ['MySQL Database', 'SQL Query Index Optimizations'],
+        stackDevOps: ['Shared Cloud Web Host', 'Vercel APIs', 'Git Hooks'],
+        metricPerf: '96%',
+        metricResp: '100%',
+        metricArch: '95%',
         blend: 'mix-blend-screen opacity-70'
     }
 ];
@@ -179,16 +235,26 @@ const seedDB = async () => {
         console.log('[SEEDER] Cleaning Admin collection...');
         await Admin.deleteMany({});
 
-        // 2. Create Default Admin User
-        console.log('[SEEDER] Seeding admin account...');
-        const adminUser = new Admin({
+        // 2. Create Default Admin User & New Requested Admin User
+        console.log('[SEEDER] Seeding admin accounts...');
+        
+        // Default Backup Admin
+        const defaultAdmin = new Admin({
             username: 'admin',
-            password: 'adminpassword123' // Hashed automatically by Admin pre-save hook
+            password: 'adminpassword123'
         });
-        await adminUser.save();
-        console.log(`[SEEDER] Admin user seeded successfully!`);
-        console.log(` -> Username: admin`);
-        console.log(` -> Password: adminpassword123`);
+        await defaultAdmin.save();
+        console.log(`[SEEDER] Default backup admin seeded!`);
+
+        // Requested Admin Account
+        const requestedAdmin = new Admin({
+            username: 'balarcrens',
+            password: 'crens446'
+        });
+        await requestedAdmin.save();
+        console.log(`[SEEDER] Requested new admin seeded successfully!`);
+        console.log(` -> Username: balarcrens`);
+        console.log(` -> Password: crens446`);
 
         // 3. Clear Projects Collection
         console.log('[SEEDER] Cleaning Projects collection...');
@@ -197,7 +263,7 @@ const seedDB = async () => {
         // 4. Seed Projects
         console.log('[SEEDER] Seeding projects...');
         await Project.insertMany(SEED_PROJECTS);
-        console.log(`[SEEDER] ${SEED_PROJECTS.length} projects seeded successfully!`);
+        console.log(`[SEEDER] ${SEED_PROJECTS.length} projects seeded successfully with all fields!`);
 
         console.log('[SEEDER] Database seeding completed successfully.');
         process.exit(0);
