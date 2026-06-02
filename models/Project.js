@@ -31,54 +31,6 @@ const ProjectSchema = new mongoose.Schema({
         type: String,
         default: 'Web Application'
     },
-    role: {
-        type: String,
-        default: 'Developer'
-    },
-    timeline: {
-        type: String,
-        default: ''
-    },
-    challenge: {
-        type: String,
-        default: ''
-    },
-    solution: {
-        type: String,
-        default: ''
-    },
-    features: {
-        type: [String],
-        default: []
-    },
-    stackFront: {
-        type: [String],
-        default: []
-    },
-    stackBack: {
-        type: [String],
-        default: []
-    },
-    stackDb: {
-        type: [String],
-        default: []
-    },
-    stackDevOps: {
-        type: [String],
-        default: []
-    },
-    metricPerf: {
-        type: String,
-        default: ''
-    },
-    metricResp: {
-        type: String,
-        default: ''
-    },
-    metricArch: {
-        type: String,
-        default: ''
-    },
     blend: {
         type: String,
         default: 'mix-blend-screen opacity-70'
